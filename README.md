@@ -12,7 +12,7 @@ The project runs the Linux AArch64 Edge Impulse model at data/model/gestures.eim
 - The browser dashboard and board must be reachable on the same local network.
 - Internet access may be needed on first launch to install App Lab, Python, or Arduino dependencies.
 
-The camera_device setting is blank until you connect a webcam and select its verified capture path. The app does not guess a video node, which avoids opening codec devices by mistake.
+Leave camera_device blank for automatic discovery. The app checks stable /dev/v4l/by-id paths first, then /dev/video nodes, and selects the first device that opens and returns a valid frame. Codec and metadata nodes are skipped, and discovery retries while no usable camera is available. Set an explicit path to choose a particular camera.
 
 ## Download and run on UNO Q
 
@@ -23,15 +23,15 @@ Run these commands in an SSH session on the UNO Q. The repository is public, so 
     git clone https://github.com/hn-ash/GMS2026-Light-up-the-tree.git
     cd GMS2026-Light-up-the-tree
     chmod +x data/model/gestures.eim
-    ./tools/discover.sh
 
-After connecting the webcam, use discovery to find its actual capture interface. Edit camera_device in settings.json to that verified path; do not guess a path such as /dev/video0. Then start the app:
+
+Connect the webcam; automatic mode needs no camera path edit. If the camera is not found, run ./tools/discover.sh for diagnostics, then start the app:
 
     arduino-app-cli app start "$HOME/ArduinoApps/GMS2026-Light-up-the-tree"
 
 The app CLI builds and uploads the included UNO Q sketch, resolves the declared dependencies, and starts the Python app. Starting it can replace the sketch currently running on the board. Open the dashboard at http://<board-hostname>.local:7000 or use the board's current IP address.
 
-For a webcam attached directly to the board, set camera_device to its verified Linux path. To use a webcam attached to a laptop instead, set camera_device to browser, forward board port 7000 to local port 8767 with ADB, open http://localhost:8767 in Chrome or Edge, and select Use this laptop's camera. Keep that tab open while using the camera.
+For a webcam attached directly to the board, leave camera_device blank or set a verified path to choose one explicitly. To use a webcam attached to a laptop instead, set camera_device to browser, forward board port 7000 to local port 8767 with ADB, open http://localhost:8767 in Chrome or Edge, and select Use this laptop's camera. Keep that tab open while using the camera.
 
 ## Included dependencies
 

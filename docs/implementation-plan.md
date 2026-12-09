@@ -3,7 +3,7 @@
 ## Included in this package
 
 - The Python app, dashboard, and settings reflect the UNO Q project snapshot captured on 2026-12-08.
-- settings.json selects the bundled Linux AArch64 model at data/model/gestures.eim and leaves camera_device blank for per-board camera discovery.
+- settings.json selects the bundled Linux AArch64 model at data/model/gestures.eim and leaves camera_device blank so the app automatically discovers a working V4L2 camera on each board.
 - app.yaml requests the WebUI brick; it does not depend on the Edge Impulse model brick selected in App Lab.
 - sketch/ contains the firmware, matrix renderer, and pinned Arduino Zephyr/library profile.
 - python/requirements.txt pins edge-impulse-linux==1.2.2. The App Lab runtime provides the Arduino APIs and base Python packages.

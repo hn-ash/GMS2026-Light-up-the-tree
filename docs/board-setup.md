@@ -16,7 +16,7 @@ This script only reads board, CLI, camera, disk, and memory information. It does
 
 ## 2. Verify the camera
 
-The camera_device setting in settings.json is blank by default. Connect the webcam, run discovery, and select the confirmed capture interface. Prefer a stable /dev/v4l/by-id path when available. The application deliberately does not guess /dev/video0, since video nodes can belong to hardware codecs instead of a webcam.
+The camera_device setting is blank by default to enable automatic discovery. The app checks stable /dev/v4l/by-id paths first, then /dev/video nodes, and keeps the first device that opens and returns a valid frame. This skips codec and metadata nodes, including UNO Q video codec devices. If no camera is found, discovery retries every two seconds. Set camera_device to a verified path only when you want to select one camera explicitly.
 
 For laptop camera mode, set camera_device to browser, forward board TCP port 7000 to localhost:8767 with ADB, and open http://localhost:8767 in Chrome or Edge. Choose Use this laptop's camera, grant permission, and keep the tab open while recognizing gestures. Only explicit Capture actions save images.
 
@@ -59,7 +59,7 @@ The model uses 0.60 minimum confidence, a 0.15 score lead, and a 0.35 second hol
 
 | Symptom | Check |
 |---|---|
-| Camera unavailable | Re-run tools/discover.sh, verify capture capabilities, and update camera_device. |
+| Camera unavailable | Check that lsusb and v4l2-ctl --list-devices show the webcam. The app retries discovery; if multiple cameras are connected, set camera_device to the desired verified path. |
 | Model missing or timeout | Confirm data/model/gestures.eim exists, is executable, and targets Linux AArch64. Inspect the app log. |
 | Model runs but gestures are not accepted | Inspect live scores, framing, labels, confidence lead, hold time, and neutral/re-arm state. |
 | Pixels not detected | Check the Qwiic connection and board power; the sketch reports hardware readiness. |
