@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light Up the Tree · GMS</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="wordmark" href="#">Qualcomm</a><span>GLOBAL MARKETING SUMMIT · 9 DECEMBER</span></header>
+<main>
+<div class="intro"><div><p class="eyebrow">A LITTLE GESTURE. A LOT OF CHRISTMAS.</p><h1>Light Up<br><em>the Tree.</em></h1><p>Teach it your moves. Make the magic yours.</p></div><div class="year">✦<br>2026</div></div>
+<div class="statusbar" aria-live="polite"><span id="camera-status">Camera · checking</span><span id="model-status">Model · checking</span><span id="hardware-status">Tree · checking</span></div>
+<div id="notice" role="status" hidden></div>
+<div class="workspace">
+<section class="camera-card"><div class="section-title"><h2>Your gesture, live.</h2><span id="mode-badge">IDLE</span></div><div class="viewfinder"><img id="camera" alt="Square camera preview used for training and recognition"><p id="camera-message">Waiting for your camera</p><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div></div><p class="hint">One hand in the square. Hold your pose. The preview uses a mirrored selfie view.</p><div class="prediction"><strong id="prediction">Ready when you are.</strong><span id="confidence"></span></div><div class="actions"><button id="webcam">Use this laptop's camera</button><button id="live" class="primary">Start gesture recognition</button><button id="stop">Return to bow</button></div><video id="source" playsinline muted hidden></video><canvas id="grab" hidden></canvas></section>
+<section class="control-card"><div class="tabs" role="tablist"><button id="tab-lights" role="tab" aria-selected="true">1. Try the lights</button><button id="tab-capture" role="tab" aria-selected="false">2. Teach your tree</button></div>
+<div id="lights-panel"><h2>Four moves. Four moods.</h2><p>Tap to test each effect for 10 seconds. These buttons test the lights directly.</p>
+<div class="patterns"><button data-pattern="1"><span class="gesture">✋</span><span><strong>Christmas classic</strong><small>Open palm · red + green chase + pulsing bow</small></span><i class="swatch festive"></i></button>
+<button data-pattern="2"><span class="gesture">✌️</span><span><strong>Let it snow</strong><small>Peace sign · blue + white sparkle + twinkling bow</small></span><i class="swatch snow"></i></button>
+<button data-pattern="3"><span class="gesture">👍</span><span><strong>Holiday party</strong><small>Thumbs up · moving rainbow + shimmering bow</small></span><i class="swatch rainbow"></i></button>
+<button data-pattern="4"><span class="gesture">✊</span><span><strong>OH OH OHHH!!</strong><small>Fist · red pulse + scrolling message</small></span><i class="swatch red"></i></button></div><p class="hint">The blue bow pulses, twinkles or shimmers with each theme. Its orientation is corrected for your mounted UNO Q.</p></div>
+<div id="capture-panel" hidden><h2>Show it what you mean.</h2><p>Collect each pose with different people, backgrounds and lighting. Keep your whole hand in the square.</p>
+<label>Pose<select id="label"><option value="open_palm">✋ Open palm</option><option value="peace">✌️ Peace sign</option><option value="thumbs_up">👍 Thumbs up</option><option value="fist">✊ Fist</option><option value="background">No hand / other poses</option></select></label>
+<div class="form-row"><label>Use these photos for<select id="split"><option value="training">Training</option><option value="testing">Testing — new session</option></select></label><label>Session name<input id="session" value="person1-room1" maxlength="64"></label></div>
+<div class="actions"><button id="capture" class="primary">Capture 30 photos</button><button id="cancel-capture" disabled>Stop capture</button></div><p id="capture-progress" aria-live="polite">Move your hand slightly between photos.</p>
+<table><caption>Your photo collection</caption><thead><tr><th>Pose</th><th>Train</th><th>Test</th></tr></thead><tbody id="counts"></tbody></table>
+<p class="hint">Use a different session for testing. Aim for 150–250 training photos and 40–60 test photos per class to start; variety matters more than count.</p><a class="download" href="/api/dataset.zip">Download captured photos ↓</a></div>
+</section></div>
+<section id="debug-card" class="control-card" style="margin-top:24px"><div class="section-title"><h2>Model log (temporary)</h2><span id="debug-count"></span></div><p class="hint">Every reading from the model: what it sees, and how confident it is. Newest at the bottom.</p><pre id="debug-log" style="height:260px;overflow:auto;margin:0;padding:12px;background:#10241c;color:#d9f0e3;font:12px/1.5 Consolas,monospace;border-radius:8px;white-space:pre-wrap"></pre></section>
+<section class="training-note"><span class="step">3</span><div><h2>Train in Edge Impulse. Bring the magic back.</h2><p>This download includes a Linux AArch64 Edge Impulse model and runs it locally on UNO Q. To update it, export a new model from Edge Impulse and replace the bundled file.</p><a href="https://studio.edgeimpulse.com/studio/1178539/impulse/1/deployment" target="_blank" rel="noopener">Open the Light Up the Tree deployment ↗</a></div></section>
+<footer>Arduino UNO Q + Edge Impulse · Developer Evangelist Team</footer>
+</main><script src="app.js"></script></body></html>

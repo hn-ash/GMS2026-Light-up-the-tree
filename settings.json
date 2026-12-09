@@ -1,0 +1,11 @@
+{
+  "camera_device": "",
+  "model_file": "data/model/gestures.eim",
+  "min_confidence": 0.6,
+  "margin": 0.15,
+  "effect_seconds": 10,
+  "model_source": "eim",
+  "model_project_id": 1178539,
+  "min_frames": 1,
+  "hold_seconds": 0.35
+}

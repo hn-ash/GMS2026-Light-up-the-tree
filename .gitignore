@@ -1,0 +1,10 @@
+data/dataset/
+data/model/*
+!data/model/gestures.eim
+.cache/
+.venv/
+__pycache__/
+*.pyc
+*.eim
+*.env
+!data/model/gestures.eim

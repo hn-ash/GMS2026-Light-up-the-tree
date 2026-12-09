@@ -1,0 +1,62 @@
+{
+  "package_snapshot": {
+    "date": "2026-12-08",
+    "source": "Live UNO Q application project",
+    "source_files": 39,
+    "active_model_source": "eim",
+    "model_artifact": "data/model/gestures.eim",
+    "model_sha256": "34a65680b105d0f75e320f1c8eed36cd096f538929e981c0f64cb604dd68106c",
+    "camera_device": "",
+    "camera_connected_at_package_time": false,
+    "app_bricks": ["arduino:web_ui"],
+    "excluded_from_public_package": ["Arduino App Lab runtime cache", "captured training/test images"]
+  },
+  "model_artifact": {
+    "project_id": 1178539,
+    "source": "Linux AArch64 Edge Impulse deployment",
+    "size_bytes": 13671352,
+    "git_executable_mode": true,
+    "runtime_dependency": "edge-impulse-linux==1.2.2"
+  },
+  "last_recorded_board_run": {
+    "date": "2026-12-01",
+    "app": "running",
+    "mode": "live",
+    "model_source": "bundled EIM",
+    "camera": {
+      "ready": true,
+      "device": "/dev/video2"
+    },
+    "model_ready": true,
+    "hardware_ready": true,
+    "prediction": {
+      "label": "background",
+      "confidence": 1.0,
+      "latency_ms": 221
+    },
+    "physical_gesture_sequence_seen": false
+  },
+  "behavior": {
+    "pause_gesture_inference_during_sequence": true,
+    "rearm_requires_confident_background": true,
+    "sequence_seconds": {
+      "christmas_classic": 2.4,
+      "snow": 1.8,
+      "rainbow": 3.1,
+      "oh_oh_ohhh": 7.4
+    },
+    "preview_mirrored_with_css_only": true,
+    "settings": {
+      "min_confidence": 0.6,
+      "margin": 0.15,
+      "min_frames": 1,
+      "hold_seconds": 0.35
+    }
+  },
+  "packaging_session_board_status": {
+    "connected_over_adb": true,
+    "app_process_running": false,
+    "camera_capture_device_detected": false,
+    "gesture_accuracy_verified": false
+  }
+}
