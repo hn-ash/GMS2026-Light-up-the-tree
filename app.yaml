@@ -1,6 +1,7 @@
-name: Light Up the Tree
+name: Light Up the Tree (Auto-Detect)
 description: Teach four hand gestures in Edge Impulse and bring your Christmas tree to life.
 ports: []
 bricks:
 - arduino:web_ui: {}
+- arduino:object_detection: {}
 icon: 🎄

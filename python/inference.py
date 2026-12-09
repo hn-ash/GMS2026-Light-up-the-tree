@@ -133,7 +133,7 @@ def _serve_app_brick_object_detection(project_id, requests, responses):
 
 class ModelProcess:
     def __init__(self, path, source='eim', project_id=None):
-        self.path = Path(path).resolve()
+        self.path = Path(path).resolve() if path else None
         self.source = source
         self.project_id = project_id
         self.proc = None
@@ -148,7 +148,7 @@ class ModelProcess:
                                     args=(self.project_id, self.requests, self.responses), daemon=True)
             self.proc.start()
             return self._receive('ready', 35)
-        if not self.path.is_file():
+        if not self.path or not self.path.is_file():
             raise RuntimeError('No trained model yet. Place gestures.eim in data/model, then restart the app.')
         with self.path.open('rb') as f:
             header = f.read(20)

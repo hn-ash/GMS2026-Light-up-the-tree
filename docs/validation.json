@@ -1,24 +1,24 @@
 {
   "package_snapshot": {
-    "date": "2026-12-08",
-    "source": "Live UNO Q application project",
-    "source_files": 39,
-    "active_model_source": "eim",
-    "model_artifact": "data/model/gestures.eim",
-    "model_sha256": "34a65680b105d0f75e320f1c8eed36cd096f538929e981c0f64cb604dd68106c",
+    "date": "2026-12-09",
+    "source": "App Lab Object Detection brick package",
+    "source_files": 38,
+    "active_model_source": "app_brick_object_detection",
+    "model_artifact": null,
+    "model_sha256": null,
     "camera_device": "",
     "camera_connected_at_package_time": false,
-    "app_bricks": ["arduino:web_ui"],
+    "app_bricks": ["arduino:web_ui", "arduino:object_detection"],
     "excluded_from_public_package": ["Arduino App Lab runtime cache", "captured training/test images"]
   },
-  "model_artifact": {
+  "previous_model_artifact": {
     "project_id": 1178539,
     "source": "Linux AArch64 Edge Impulse deployment",
     "size_bytes": 13671352,
     "git_executable_mode": true,
     "runtime_dependency": "edge-impulse-linux==1.2.2"
   },
-  "last_recorded_board_run": {
+  "previous_eim_board_run": {
     "date": "2026-12-01",
     "app": "running",
     "mode": "live",
@@ -34,6 +34,15 @@
       "confidence": 1.0,
       "latency_ms": 221
     },
+    "physical_gesture_sequence_seen": false
+  },
+  "last_recorded_board_run": {
+    "date": "2026-12-09",
+    "app": "running",
+    "model_source": "App Lab Object Detection brick",
+    "camera_ready": true,
+    "model_ready": true,
+    "hardware_ready": true,
     "physical_gesture_sequence_seen": false
   },
   "behavior": {

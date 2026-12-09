@@ -1,10 +1,10 @@
 # Edge Impulse model and training
 
-## Model included with the project
+## Model selected in App Lab
 
-This project runs data/model/gestures.eim by default through the Edge Impulse Linux SDK. The model is a Linux AArch64 executable included in the public repository; the app does not need an Edge Impulse login or a model selected in the App Lab Object Detection brick to start.
+Inference uses the Arduino App Lab Object Detection brick. Select the Edge Impulse model for that brick in App Lab; this project does not bundle an `.eim` executable or run the Edge Impulse Linux SDK directly.
 
-The Edge Impulse project associated with this model is [project 1178539](https://studio.edgeimpulse.com/studio/1178539/impulse/1/deployment). Use it as an optional source for training and exporting a replacement. The committed model is a specific exported artifact; selecting a newer Studio model does not update the file automatically.
+The Edge Impulse project associated with the original gesture model is [project 1178539](https://studio.edgeimpulse.com/studio/1178539/impulse/1/deployment). The model selected for the App Lab brick determines which model the app runs.
 
 ## Gesture labels
 
@@ -26,13 +26,12 @@ The dashboard's Teach your tree tab collects labeled photos into training and te
 
 The app's thresholds are configured in settings.json: 0.60 minimum confidence, 0.15 lead over the next class, and a 0.35 second hold. Review live prediction scores before changing thresholds. A detected class may still fail to trigger when the app is waiting for a confident background/neutral result after the preceding light sequence.
 
-## Export and install an update
+## Update the model
 
 1. Train and evaluate the model in Edge Impulse Studio.
-2. Export a Linux AArch64 deployment compatible with the UNO Q.
-3. Replace data/model/gestures.eim with the exported executable.
-4. On the board, run chmod +x data/model/gestures.eim.
-5. Keep model_source set to eim in settings.json and restart the app with Arduino App CLI.
-6. Verify /api/status, prediction scores, and each physical gesture before using the updated model.
+2. Make the updated model available to App Lab's Object Detection brick.
+3. Select the intended Edge Impulse model for the brick in App Lab.
+4. Restart or reload the app with Arduino App CLI so the selected brick model is loaded.
+5. Check `/api/status` and prediction scores, then try each physical gesture.
 
 Do not commit API keys or captured images. tools/upload_dataset.py asks for a key interactively when explicitly used.

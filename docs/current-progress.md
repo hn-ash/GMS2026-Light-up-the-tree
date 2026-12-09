@@ -1,12 +1,13 @@
 # Current project status
 
-This project snapshot was copied from the UNO Q application directory on 2026-12-08.
+The Auto-Detect app package uses the App Lab Edge Impulse Object Detection brick.
 
-- The app manifest requests the Arduino App Lab WebUI brick.
-- The default inference source is the bundled Linux AArch64 model at data/model/gestures.eim.
-- camera_device is blank in the public package to enable automatic V4L2 camera discovery. The package capture did not have a USB webcam connected; the later SSH check found its video-index0 capture node and read three V4L2 frames. App-level auto-detection has not yet been deployed and tested on the board.
-- The model artifact was present on the board, executable, and matched the bundled model SHA-256 recorded in validation.json.
-- The public package leaves out the App Lab runtime cache and captured photo dataset.
-- Prior board checks covered app startup and a background prediction. A complete physical sequence for all four gestures and model accuracy on held-out images remain to be verified.
+- app.yaml requests the WebUI and Object Detection bricks; the Edge Impulse model is selected through App Lab.
+- settings.json selects app_brick_object_detection and leaves camera_device blank for automatic V4L2 camera discovery.
+- The bundled `.eim` artifact and edge-impulse-linux dependency are not included.
+- The separate Auto-Detect app is the deployment target. Its Edge Impulse model is selected through App Lab.
+- The December 9 board check reported the app running with camera, model, and hardware ready.
+- The original Light Up the Tree app remains a separate app and is not modified.
+- A complete physical sequence for all four gestures and model accuracy on held-out images remain to be verified.
 
 Board addresses, device serials, Wi-Fi/VPN details, and Edge Impulse account data are installation-specific and are intentionally not recorded here.

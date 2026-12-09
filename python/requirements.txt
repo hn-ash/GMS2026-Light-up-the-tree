@@ -1,3 +1,2 @@
-edge-impulse-linux==1.2.2
-# OpenCV, numpy, FastAPI and the Arduino utilities are provided by App Lab.
-# Verify the installed board runtime before starting; see tools/discover.sh.
+# Inference uses the Arduino App Lab Object Detection brick selected in app.yaml.
+# OpenCV, NumPy, FastAPI, and Arduino APIs are provided by the App Lab runtime.

@@ -20,7 +20,7 @@ The fifth class is a rejection/re-arm class, not a fifth gesture. All matrix fra
 
 Arduino App Lab hosts the WebUI and Python runtime. Python captures the verified USB camera through OpenCV, or accepts JPEG frames from a user-selected computer camera in the dashboard. Browser frames remain in memory unless the user explicitly captures photos. The preview is mirrored for a selfie-style view; capture and inference retain the original square camera frame.
 
-The default inference source is the bundled Linux AArch64 Edge Impulse .eim artifact. Python runs it through edge-impulse-linux 1.2.2 in a supervised process. The Edge Impulse project selected in App Lab is not a runtime dependency. No accelerator claim is made.
+The inference source is the Edge Impulse model configured in the Arduino App Lab Object Detection brick. The brick returns detection boxes to the Python gesture mapper; this app does not bundle an `.eim` artifact or run the Edge Impulse Linux SDK directly. No accelerator claim is made.
 
 The MCU sketch uses Arduino_RouterBridge, Arduino_LED_Matrix, and Modulino. Python sends a pattern number and heartbeat. The MCU independently animates at 25 fps and returns to idle if heartbeats stop for 3 seconds. Animations do not block RPC. Lighting remains at a conservative 25% default brightness. Inference pauses for one full effect cycle, then waits for a confident background result before accepting another pose.
 

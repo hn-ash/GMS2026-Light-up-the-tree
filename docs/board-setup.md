@@ -2,9 +2,9 @@
 
 ## Hardware and prerequisites
 
-Use an Arduino UNO Q running Arduino App Lab, Modulino Pixels on Qwiic, and a USB webcam attached to the board. A powered hub can provide USB ports and power for the camera. The app manifest requests the WebUI brick. The sketch manifest pins Arduino Zephyr 0.90.0 and its Arduino libraries; python/requirements.txt pins edge-impulse-linux 1.2.2.
+Use an Arduino UNO Q running Arduino App Lab, Modulino Pixels on Qwiic, and a USB webcam attached to the board. A powered hub can provide USB ports and power for the camera. The app manifest requests WebUI and the Edge Impulse Object Detection brick. Select the Edge Impulse model for that brick in App Lab. The sketch manifest pins Arduino Zephyr 0.90.0 and its Arduino libraries.
 
-The bundled data/model/gestures.eim is the default inference model. It is a Linux AArch64 executable and is marked executable in Git. After extracting a ZIP on the board, run chmod +x data/model/gestures.eim to restore that permission.
+Inference runs through the App Lab Object Detection brick; no local `.eim` file or Linux inference SDK is required.
 
 ## 1. Connect and inspect the board
 
@@ -26,12 +26,11 @@ On the UNO Q:
 
     mkdir -p "$HOME/ArduinoApps"
     cd "$HOME/ArduinoApps"
-    git clone https://github.com/hn-ash/GMS2026-Light-up-the-tree.git
-    cd GMS2026-Light-up-the-tree
-    chmod +x data/model/gestures.eim
-    arduino-app-cli app start "$HOME/ArduinoApps/GMS2026-Light-up-the-tree"
+    git clone https://github.com/hn-ash/GMS2026-Light-up-the-tree.git "$HOME/ArduinoApps/light-up-the-tree-auto-detect"
+    cd "$HOME/ArduinoApps/light-up-the-tree-auto-detect"
+    arduino-app-cli app start "$HOME/ArduinoApps/light-up-the-tree-auto-detect"
 
-Use Arduino App Lab to import the repository ZIP if you prefer its graphical workflow. The app uses the WebUI brick and the model stored in this repository; it does not need an Edge Impulse model selected in App Lab. First launch may need network access to resolve or install pinned Arduino and Python dependencies.
+Use Arduino App Lab to import the repository ZIP if you prefer its graphical workflow. Select an Edge Impulse model for the Object Detection brick in App Lab before starting gesture recognition. First launch may need network access to resolve the brick and its dependencies.
 
 Open http://<board-hostname>.local:7000 from a computer on the same local network. If mDNS is blocked, use the board's current IP address.
 
@@ -49,10 +48,10 @@ The model uses 0.60 minimum confidence, a 0.15 score lead, and a 0.35 second hol
 
 ## Dependency map
 
-- app.yaml requests arduino:web_ui. Arduino App Lab provides the app, bridge, and WebUI runtime modules used by python/main.py.
-- python/requirements.txt pins edge-impulse-linux==1.2.2.
+- app.yaml requests arduino:web_ui and arduino:object_detection. Arduino App Lab provides the app, bridge, WebUI, and Object Detection runtime modules used by python/main.py.
+- python/requirements.txt documents App Lab-provided runtime libraries; the Object Detection brick supplies model inference.
 - sketch/sketch.yaml pins the Arduino Zephyr platform and Arduino libraries, including Arduino_Modulino and Arduino_RouterBridge.
-- data/model/gestures.eim is the offline Linux AArch64 model used by default.
+- Select the Edge Impulse model for the Object Detection brick in App Lab.
 - Python runtime packages including OpenCV, NumPy, FastAPI, Pydantic, and Pillow are supplied by the App Lab runtime; a plain desktop Python install is not a substitute for that hardware runtime.
 
 ## Troubleshooting
@@ -60,7 +59,7 @@ The model uses 0.60 minimum confidence, a 0.15 score lead, and a 0.35 second hol
 | Symptom | Check |
 |---|---|
 | Camera unavailable | Check that lsusb and v4l2-ctl --list-devices show the webcam. The app retries discovery; if multiple cameras are connected, set camera_device to the desired verified path. |
-| Model missing or timeout | Confirm data/model/gestures.eim exists, is executable, and targets Linux AArch64. Inspect the app log. |
+| Model unavailable | Confirm App Lab can resolve the Object Detection brick and its configured Edge Impulse model. Inspect the app log. |
 | Model runs but gestures are not accepted | Inspect live scores, framing, labels, confidence lead, hold time, and neutral/re-arm state. |
 | Pixels not detected | Check the Qwiic connection and board power; the sketch reports hardware readiness. |
 | Matrix orientation is wrong | The sketch rotates its rendered frames 180 degrees for the documented mounting direction. |

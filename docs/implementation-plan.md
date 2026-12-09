@@ -2,11 +2,11 @@
 
 ## Included in this package
 
-- The Python app, dashboard, and settings reflect the UNO Q project snapshot captured on 2026-12-08.
-- settings.json selects the bundled Linux AArch64 model at data/model/gestures.eim and leaves camera_device blank so the app automatically discovers a working V4L2 camera on each board.
-- app.yaml requests the WebUI brick; it does not depend on the Edge Impulse model brick selected in App Lab.
+- The Python app, dashboard, and settings use the App Lab Edge Impulse Object Detection brick.
+- settings.json sets model_source to app_brick_object_detection and leaves camera_device blank so the app automatically discovers a working V4L2 camera on each board.
+- app.yaml requests the WebUI and Object Detection bricks; select the Edge Impulse model through App Lab.
 - sketch/ contains the firmware, matrix renderer, and pinned Arduino Zephyr/library profile.
-- python/requirements.txt pins edge-impulse-linux==1.2.2. The App Lab runtime provides the Arduino APIs and base Python packages.
+- Inference is provided by the App Lab Object Detection brick; no bundled `.eim` artifact or Edge Impulse Linux SDK dependency is used.
 
 ## Work recorded in the source project
 
@@ -14,7 +14,7 @@ The app implements the gesture score filter, capture/session storage, model work
 
 ## Hardware checks recorded previously
 
-The project validation record in validation.json documents a prior UNO Q run with the bundled EIM model and a detected background prediction. That is not a verified four-gesture sequence. It does not establish the accuracy of the model on new users, cameras, or lighting.
+The project validation record in validation.json documents prior hardware observations. A ready model or camera does not establish the accuracy of the selected model on new users, cameras, or lighting.
 
 ## Remaining verification
 

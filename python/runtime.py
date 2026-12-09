@@ -20,7 +20,9 @@ class Runtime:
                                idle=settings.get('effect_seconds', 10))
         self.camera = Camera(settings['camera_device'])
         self.dataset = Dataset(self.root / 'data' / 'dataset')
-        self.model = ModelProcess(self.root / settings['model_file'], settings.get('model_source', 'eim'),
+        model_file = settings.get('model_file')
+        model_path = self.root / model_file if model_file else None
+        self.model = ModelProcess(model_path, settings.get('model_source', 'eim'),
                                   settings.get('model_project_id'))
         self.bridge_call = bridge_call
         self.stop_event = threading.Event()
